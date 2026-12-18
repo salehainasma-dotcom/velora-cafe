@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELORA | کافه رستوران</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: 'Vazirmatn', sans-serif;
+background: #f8f5ef;
+color: #38291f;
+}
+
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 22px 8%;
+background: #fffdf9;
+}
+
+.logo {
+font-size: 27px;
+font-weight: 800;
+letter-spacing: 3px;
+color: #79563c;
+}
+
+nav a {
+text-decoration: none;
+color: #493629;
+margin: 0 10px;
+font-size: 14px;
+}
+
+.hero {
+min-height: 490px;
+background:
+linear-gradient(90deg,rgba(30,20,13,.78),rgba(30,20,13,.2)),
+url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1500');
+background-size: cover;
+background-position: center;
+display: flex;
+align-items: center;
+padding: 50px 9%;
+color: white;
+}
+
+.hero-content {
+max-width: 500px;
+}
+
+.hero h1 {
+font-size: 48px;
+margin-bottom: 15px;
+}
+
+.hero p {
+line-height: 2.2;
+margin-bottom: 25px;
+}
+
+.btn {
+display: inline-block;
+background: #c5a477;
+color: white;
+padding: 13px 28px;
+border-radius: 4px;
+text-decoration: none;
+border: 0;
+font-family: inherit;
+cursor: pointer;
+}
+
+section {
+padding: 65px 8%;
+}
+
+.heading {
+text-align: center;
+font-size: 28px;
+margin-bottom: 35px;
+}
+
+.menu-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+gap: 22px;
+}
+
+.item {
+background: white;
+border-radius: 9px;
+overflow: hidden;
+box-shadow: 0 5px 20px #0000000b;
+}
+
+.item img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+}
+
+.item div {
+padding: 18px;
+}
+
+.item h3 {
+margin-bottom: 10px;
+}
+
+.item p {
+color: #92765c;
+font-size: 14px;
+}
+
+.about {
+background: #eee6da;
+text-align: center;
+line-height: 2.5;
+}
+
+.reserve {
+text-align: center;
+background: #493629;
+color: white;
+}
+
+.reserve p {
+margin-bottom: 20px;
+}
+
+footer {
+background: #261b15;
+color: #e9d8c3;
+text-align: center;
+padding: 25px;
+font-size: 13px;
+}
+
+@media(max-width:600px) {
+header {
+flex-direction: column;
+gap: 15px;
+}
+
+nav a {
+margin: 0 5px;
+font-size: 12px;
+}
+
+.hero h1 {
+font-size: 36px;
+}
+
+.hero {
+min-height: 420px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">VELORA</div>
+<nav>
+<a href="#home">خانه</a>
+<a href="#menu">منو</a>
+<a href="#about">درباره ما</a>
+<a href="#reserve">رزرو</a>
+</nav>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+<div class="hero-content">
+<h1>تجربه‌ای متفاوت از طعم و آرامش</h1>
+<p>
+به VELORA خوش آمدید؛ جایی برای لحظه‌های خاص،
+طعم‌های ماندگار و خاطره‌های زیبا.
+</p>
+<a href="#menu" class="btn">مشاهده منو</a>
+</div>
+</div>
+
+<section id="menu">
+<h2 class="heading">پیشنهادهای ویژه ما</h2>
+
+<div class="menu-grid">
+
+<div class="item">
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" alt="قهوه">
+<div>
+<h3>قهوه و اسپرسو</h3>
+<p>طعم اصیل قهوه</p>
+</div>
+</div>
+
+<div class="item">
+<img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="غذا">
+<div>
+<h3>غذاهای ویژه</h3>
+<p>ترکیبی از طعم و هنر</p>
+</div>
+</div>
+
+<div class="item">
+<img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600" alt="دسر">
+<div>
+<h3>کیک و دسر</h3>
+<p>شیرینی لحظه‌های شما</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="about" id="about">
+<h2>داستان VELORA</h2>
+<p>
+ما در VELORA تلاش می‌کنیم تجربه‌ای دلنشین
+از غذا، نوشیدنی و مهمان‌نوازی برای شما بسازیم.
+</p>
+</section>
+
+<section class="reserve" id="reserve">
+<h2 class="heading">میز خود را رزرو کنید</h2>
+<p>برای تجربه لحظه‌هایی به‌یادماندنی منتظر شما هستیم.</p>
+<a class="btn" href="tel:+989000000000">
+تماس برای رزرو
+</a>
+</section>
+
+</main>
+
+<footer>
+© 2026 VELORA Cafe & Restaurant
+<br>
+تمامی حقوق محفوظ است.
+</footer>
+
+</body>
+</html>

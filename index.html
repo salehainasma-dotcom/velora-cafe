@@ -1,0 +1,105 @@
+
+,desc:"پاستای خامه‌ای با سس مخصوص"},
+{name:"صبحانه انگلیسی",cat:"صبحانه",price:240000,img:"photo-1533089860892-a7c6f0a88666",desc:"صبحانه کامل و تازه"},
+{name:"پنکیک",cat:"صبحانه",price:180000,img:"photo-1528207776546-365bb710ee93",desc:"پنکیک با عسل و میوه"},
+{name:"سالاد سزار",cat:"سالاد",price:210000,img:"photo-1546793665-c74683f339c1",desc:"سالاد تازه با سس سزار"}
+];
+
+let selected="همه";
+let cart=[];
+
+const money=n=>n.toLocaleString("fa-IR")+" تومان";
+const categories=["همه","گرم","سرد","غذا","صبحانه","دسر","سالاد"];
+
+function renderFilters(){
+ document.getElementById("filters").innerHTML=categories.map(c=>
+ `<button class="${selected===c?"active":""}" onclick="chooseCategory('${c}')">${c}</button>`
+ ).join("");
+}
+
+function chooseCategory(c){
+ selected=c;
+ renderFilters();
+ renderMenu();
+}
+
+function renderMenu(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const items=menu.filter(p=>
+ (selected==="همه"||p.cat===selected)&&
+ (p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q))
+ );
+ document.getElementById("products").innerHTML=items.length?items.map((p,i)=>{
+ const index=menu.indexOf(p);
+ return `<article class="card">
+ <img src="https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=700&q=80" alt="${p.name}">
+ <div class="info"><h3>${p.name}</h3><p>${p.desc}</p>
+ <div class="bottom"><span class="price">${money(p.price)}</span>
+ <button class="add" onclick="addToCart(${index})">افزودن +</button></div></div>
+ </article>`;
+ }).join(""):"<p>موردی پیدا نشد.</p>";
+}
+
+function notify(message){
+ const el=document.getElementById("message");
+ el.textContent=message;
+ el.style.display="block";
+ setTimeout(()=>el.style.display="none",2500);
+}
+
+function addToCart(index){
+ const p=menu[index];
+ const existing=cart.find(x=>x.name===p.name);
+ if(existing)existing.qty++;
+ else cart.push({...p,qty:1});
+ renderCart();
+ notify(p.name+" به سبد خرید اضافه شد.");
+}
+
+function removeFromCart(index){
+ cart.splice(index,1);
+ renderCart();
+}
+
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ if(!cart.length){
+ box.textContent="هنوز محصولی انتخاب نکرده‌اید.";
+ }else{
+ box.innerHTML=cart.map((p,i)=>`
+ <div class="cart-row">
+ <span>${p.name} × ${p.qty}</span>
+ <span>${money(p.price*p.qty)}</span>
+ <button onclick="removeFromCart(${i})">حذف</button>
+ </div>`).join("");
+ }
+ const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
+ document.getElementById("total").textContent=money(total);
+}
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ notify("درخواست رزرو نمایشی ثبت شد.");
+ this.reset();
+});
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!cart.length){
+ notify("ابتدا محصولی به سبد خرید اضافه کن.");
+ return;
+ }
+ notify("سفارش نمایشی شما آماده شد.");
+ this.reset();
+ cart=[];
+ renderCart();
+});
+
+document.getElementById("date").min=new Date().toISOString().split("T")[0];
+
+renderFilters();
+renderMenu();
+renderCart();
+</script>
+</body>
+</html>
